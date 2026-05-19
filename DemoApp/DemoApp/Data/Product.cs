@@ -17,7 +17,7 @@ namespace DemoApp.Helpers
         public string Manufacturer { get; set; }
         public string Supplier { get; set; }
         public string Category { get; set; }
-        public float Discount { get; set; }
+        public decimal Discount { get; set; } //изменён тип данных
         public int Stock { get; set; }
         public string Description { get; set; }
         public string Photo { get; set; }

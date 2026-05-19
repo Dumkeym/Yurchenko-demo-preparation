@@ -64,8 +64,8 @@ namespace DemoApp
                                 AuthInfo.Role = ParseRole(role);
                                 AuthInfo.UserName = fio;
 
-                                var authForm = new AuthForm();
-                                var prodForm = new ProductsForm(authForm);
+                                //исправлена логика передачи инфы о форме авторизации 
+                                var prodForm = new ProductsForm(this);
                                 prodForm.Show();
                                 this.Hide();
                             }
@@ -82,8 +82,11 @@ namespace DemoApp
 
         private void buttonGuest_Click(object sender, EventArgs e)
         {
-            var authForm = new AuthForm();
-            var prodForm = new ProductsForm(authForm);
+            //добавлено заполнение данных о госте
+            AuthInfo.Role = AuthInfo.UserRole.Guest;
+            AuthInfo.UserName = "Гость";
+
+            var prodForm = new ProductsForm(this);
 
             prodForm.Show();
             this.Hide();

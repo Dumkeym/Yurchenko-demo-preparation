@@ -43,7 +43,7 @@ namespace DemoApp
             if (product.Discount > 0)
             {
                 decimal discountAmount = product.Price / 100 * (decimal)product.Discount;
-                decimal newPrice = product.Price - discountAmount;
+                string newPrice = (product.Price - discountAmount).ToString("F2");
 
 
                 labelPriceValueNoDiscount.ForeColor = Color.Red;
@@ -51,7 +51,7 @@ namespace DemoApp
                 labelPriceValueNoDiscount.Text = Convert.ToString(product.Price);
 
                 labelPriceValueDiscount.Visible = true;
-                labelPriceValueDiscount.Text = Convert.ToString(newPrice);
+                labelPriceValueDiscount.Text = newPrice;
             }
 
             //логика отображения фото в карточке
@@ -63,10 +63,11 @@ namespace DemoApp
                 else pictureBoxPhoto.ImageLocation = emptyImgPath;
             }
 
-            //логика цветов в карточке
-            if (product.Discount >= 15) panelRIght.BackColor = Color.SeaGreen;
-            else if (product.Stock <= 0) this.BackColor = Color.SkyBlue;
-            else this.BackColor = Color.White;
+            //логика цветов в карточке -- исправлена логика перекраски
+            this.BackColor = Color.White;
+            panelRight.BackColor = Color.White;
+            if (product.Discount > 15) panelRight.BackColor = Color.SeaGreen;
+            if (product.Stock <= 0) this.BackColor = Color.SkyBlue;
         }
     }
 }

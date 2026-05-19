@@ -4,6 +4,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 using DemoApp.Helpers;
 
 namespace DemoApp.Data
@@ -16,11 +17,14 @@ namespace DemoApp.Data
         {
             var list = new List<Product>();
 
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            //добавлен обработчик исключений при выгрузке данных для карточек товаров
+            try
             {
-                connection.Open();
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
 
-                string productsQuery = @"SELECT [ID продукта] AS Id,
+                    string productsQuery = @"SELECT [ID продукта] AS Id,
                                         [Артикул] AS Article,
                                         [Название] AS Name,
                                         [Единица измерения] AS Unit,
@@ -34,31 +38,36 @@ namespace DemoApp.Data
                                         [Фото] AS Photo
                                         FROM [Продукты]";
 
-                using (SqlCommand command = new SqlCommand(productsQuery, connection))
-                {
-                    using (SqlDataReader reader = command.ExecuteReader())
+                    using (SqlCommand command = new SqlCommand(productsQuery, connection))
                     {
-                        while (reader.Read())
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
-                            list.Add(new Product
+                            while (reader.Read())
                             {
-                                Id = Convert.ToInt32(reader["ID"]),
-                                Article = reader["Article"].ToString(),
-                                Name = reader["Name"].ToString(),
-                                Unit = reader["Unit"].ToString(),
-                                Price = Convert.ToDecimal(reader["Price"]),
-                                Supplier = reader["Supplier"].ToString(),
-                                Manufacturer = reader["Manufacturer"].ToString(),
-                                Category = reader["Category"].ToString(),
-                                Discount = reader["Discount"] != DBNull.Value ? Convert.ToSingle(reader["Discount"]) : 0,
-                                Stock = Convert.ToInt32(reader["stock"]),
-                                Description = reader["Description"].ToString(),
-                                Photo = reader["Photo"].ToString()
-                            });
+                                list.Add(new Product
+                                {
+                                    Id = Convert.ToInt32(reader["ID"]),
+                                    Article = reader["Article"].ToString(),
+                                    Name = reader["Name"].ToString(),
+                                    Unit = reader["Unit"].ToString(),
+                                    Price = Convert.ToDecimal(reader["Price"]),
+                                    Supplier = reader["Supplier"].ToString(),
+                                    Manufacturer = reader["Manufacturer"].ToString(),
+                                    Category = reader["Category"].ToString(),
+                                    Discount = reader["Discount"] != DBNull.Value ? Convert.ToDecimal(reader["Discount"]) : 0,
+                                    Stock = Convert.ToInt32(reader["stock"]),
+                                    Description = reader["Description"].ToString(),
+                                    Photo = reader["Photo"].ToString()
+                                });
 
+                            }
                         }
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка загрузки данных: " + ex.Message);
             }
 
             return list;

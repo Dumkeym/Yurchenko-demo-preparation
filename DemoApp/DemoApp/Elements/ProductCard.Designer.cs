@@ -46,13 +46,13 @@
             this.fLPanelInner = new System.Windows.Forms.FlowLayoutPanel();
             this.labelPriceValueNoDiscount = new System.Windows.Forms.Label();
             this.labelPriceValueDiscount = new System.Windows.Forms.Label();
-            this.panelRIght = new System.Windows.Forms.Panel();
+            this.panelRight = new System.Windows.Forms.Panel();
             this.labelDiscountValue = new System.Windows.Forms.Label();
             this.labelPanelDiscount = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxPhoto)).BeginInit();
             this.tableLayoutPanelProducts.SuspendLayout();
             this.fLPanelInner.SuspendLayout();
-            this.panelRIght.SuspendLayout();
+            this.panelRight.SuspendLayout();
             this.SuspendLayout();
             // 
             // pictureBoxPhoto
@@ -258,26 +258,26 @@
             this.labelPriceValueDiscount.TabIndex = 10;
             this.labelPriceValueDiscount.Text = "NoDisc";
             // 
-            // panelRIght
+            // panelRight
             // 
-            this.panelRIght.BackColor = System.Drawing.Color.White;
-            this.panelRIght.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panelRIght.Controls.Add(this.labelDiscountValue);
-            this.panelRIght.Controls.Add(this.labelPanelDiscount);
-            this.panelRIght.Location = new System.Drawing.Point(640, 3);
-            this.panelRIght.Name = "panelRIght";
-            this.panelRIght.Size = new System.Drawing.Size(133, 182);
-            this.panelRIght.TabIndex = 2;
+            this.panelRight.BackColor = System.Drawing.Color.White;
+            this.panelRight.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panelRight.Controls.Add(this.labelDiscountValue);
+            this.panelRight.Controls.Add(this.labelPanelDiscount);
+            this.panelRight.Location = new System.Drawing.Point(640, 3);
+            this.panelRight.Name = "panelRight";
+            this.panelRight.Size = new System.Drawing.Size(133, 182);
+            this.panelRight.TabIndex = 2;
             // 
             // labelDiscountValue
             // 
             this.labelDiscountValue.AutoSize = true;
             this.labelDiscountValue.Font = new System.Drawing.Font("Times New Roman", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelDiscountValue.Location = new System.Drawing.Point(55, 82);
+            this.labelDiscountValue.Location = new System.Drawing.Point(45, 81);
             this.labelDiscountValue.Name = "labelDiscountValue";
-            this.labelDiscountValue.Size = new System.Drawing.Size(28, 17);
+            this.labelDiscountValue.Size = new System.Drawing.Size(53, 17);
             this.labelDiscountValue.TabIndex = 1;
-            this.labelDiscountValue.Text = "0%";
+            this.labelDiscountValue.Text = "00.00%";
             this.labelDiscountValue.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // labelPanelDiscount
@@ -296,7 +296,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.Controls.Add(this.panelRIght);
+            this.Controls.Add(this.panelRight);
             this.Controls.Add(this.tableLayoutPanelProducts);
             this.Controls.Add(this.pictureBoxPhoto);
             this.Name = "ProductCard";
@@ -306,8 +306,8 @@
             this.tableLayoutPanelProducts.PerformLayout();
             this.fLPanelInner.ResumeLayout(false);
             this.fLPanelInner.PerformLayout();
-            this.panelRIght.ResumeLayout(false);
-            this.panelRIght.PerformLayout();
+            this.panelRight.ResumeLayout(false);
+            this.panelRight.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -316,7 +316,7 @@
 
         private System.Windows.Forms.PictureBox pictureBoxPhoto;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanelProducts;
-        private System.Windows.Forms.Panel panelRIght;
+        private System.Windows.Forms.Panel panelRight;
         private System.Windows.Forms.Label labelCategoryValue;
         private System.Windows.Forms.Label labelAmountValue;
         private System.Windows.Forms.Label labelAmount;

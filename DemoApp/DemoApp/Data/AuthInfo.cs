@@ -17,6 +17,6 @@ namespace DemoApp
         }
 
         public static UserRole Role { get; set; } = UserRole.Guest;
-        public static string UserName { get; set; } = "Неавторизованный пользователь";
+        public static string UserName { get; set; } = "Гость";
     }
 }
