@@ -19,6 +19,7 @@ namespace DemoApp
         {
             InitializeComponent();
             labelPriceValueDiscount.Visible = false;
+            ApplyClickToAll(this);
         }
 
         string emptyImgPath = Application.StartupPath + "\\ProductImages\\" + "picture.png";
@@ -68,6 +69,17 @@ namespace DemoApp
             panelRight.BackColor = Color.White;
             if (product.Discount > 15) panelRight.BackColor = Color.SeaGreen;
             if (product.Stock <= 0) this.BackColor = Color.SkyBlue;
+        }
+
+        //вся карточка продукта кликабельна, чтобы было проще перейти к её редактированию
+        private void ApplyClickToAll(Control parent)
+        {
+            foreach (Control control in parent.Controls)
+            {
+                control.Click += (s, e) => this.OnClick(e);
+
+                if (control.HasChildren) ApplyClickToAll(control);
+            }
         }
     }
 }

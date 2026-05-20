@@ -34,13 +34,16 @@
             this.buttonLogout = new System.Windows.Forms.Button();
             this.labelFormName = new System.Windows.Forms.Label();
             this.panelTools = new System.Windows.Forms.Panel();
+            this.buttonAddProduct = new System.Windows.Forms.Button();
+            this.buttonOrders = new System.Windows.Forms.Button();
             this.comboBoxStock = new System.Windows.Forms.ComboBox();
-            this.labelStock = new System.Windows.Forms.Label();
-            this.comboBoxSupplier = new System.Windows.Forms.ComboBox();
+            this.comboBoxSuppliers = new System.Windows.Forms.ComboBox();
             this.labelSupplier = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.labelStock = new System.Windows.Forms.Label();
+            this.textBoxSearch = new System.Windows.Forms.TextBox();
             this.labelSearch = new System.Windows.Forms.Label();
             this.fLPanelProducts = new System.Windows.Forms.FlowLayoutPanel();
+            this.labelSearchNotFound = new System.Windows.Forms.Label();
             this.panelTop.SuspendLayout();
             this.panelTools.SuspendLayout();
             this.SuspendLayout();
@@ -91,11 +94,13 @@
             // 
             // panelTools
             // 
+            this.panelTools.Controls.Add(this.buttonAddProduct);
+            this.panelTools.Controls.Add(this.buttonOrders);
             this.panelTools.Controls.Add(this.comboBoxStock);
-            this.panelTools.Controls.Add(this.labelStock);
-            this.panelTools.Controls.Add(this.comboBoxSupplier);
+            this.panelTools.Controls.Add(this.comboBoxSuppliers);
             this.panelTools.Controls.Add(this.labelSupplier);
-            this.panelTools.Controls.Add(this.textBox1);
+            this.panelTools.Controls.Add(this.labelStock);
+            this.panelTools.Controls.Add(this.textBoxSearch);
             this.panelTools.Controls.Add(this.labelSearch);
             this.panelTools.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTools.Location = new System.Drawing.Point(0, 47);
@@ -104,51 +109,76 @@
             this.panelTools.TabIndex = 2;
             this.panelTools.Visible = false;
             // 
+            // buttonAddProduct
+            // 
+            this.buttonAddProduct.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonAddProduct.Location = new System.Drawing.Point(576, 8);
+            this.buttonAddProduct.Name = "buttonAddProduct";
+            this.buttonAddProduct.Size = new System.Drawing.Size(105, 23);
+            this.buttonAddProduct.TabIndex = 3;
+            this.buttonAddProduct.Text = "Добавить товар";
+            this.buttonAddProduct.UseVisualStyleBackColor = true;
+            this.buttonAddProduct.Click += new System.EventHandler(this.buttonAddProduct_Click);
+            // 
+            // buttonOrders
+            // 
+            this.buttonOrders.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonOrders.Location = new System.Drawing.Point(687, 8);
+            this.buttonOrders.Name = "buttonOrders";
+            this.buttonOrders.Size = new System.Drawing.Size(101, 23);
+            this.buttonOrders.TabIndex = 5;
+            this.buttonOrders.Text = "Заказы";
+            this.buttonOrders.UseVisualStyleBackColor = true;
+            // 
             // comboBoxStock
             // 
             this.comboBoxStock.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.comboBoxStock.FormattingEnabled = true;
-            this.comboBoxStock.Location = new System.Drawing.Point(434, 8);
+            this.comboBoxStock.Items.AddRange(new object[] {
+            "Без сортировки",
+            "По возрастанию",
+            "По убыванию"});
+            this.comboBoxStock.Location = new System.Drawing.Point(230, 8);
             this.comboBoxStock.Name = "comboBoxStock";
             this.comboBoxStock.Size = new System.Drawing.Size(121, 23);
             this.comboBoxStock.TabIndex = 4;
             // 
-            // labelStock
+            // comboBoxSuppliers
             // 
-            this.labelStock.AutoSize = true;
-            this.labelStock.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelStock.Location = new System.Drawing.Point(378, 13);
-            this.labelStock.Name = "labelStock";
-            this.labelStock.Size = new System.Drawing.Size(54, 15);
-            this.labelStock.TabIndex = 3;
-            this.labelStock.Text = "Остаток:";
-            // 
-            // comboBoxSupplier
-            // 
-            this.comboBoxSupplier.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.comboBoxSupplier.FormattingEnabled = true;
-            this.comboBoxSupplier.Location = new System.Drawing.Point(249, 8);
-            this.comboBoxSupplier.Name = "comboBoxSupplier";
-            this.comboBoxSupplier.Size = new System.Drawing.Size(121, 23);
-            this.comboBoxSupplier.TabIndex = 0;
+            this.comboBoxSuppliers.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.comboBoxSuppliers.FormattingEnabled = true;
+            this.comboBoxSuppliers.Location = new System.Drawing.Point(432, 8);
+            this.comboBoxSuppliers.Name = "comboBoxSuppliers";
+            this.comboBoxSuppliers.Size = new System.Drawing.Size(121, 23);
+            this.comboBoxSuppliers.TabIndex = 0;
             // 
             // labelSupplier
             // 
             this.labelSupplier.AutoSize = true;
             this.labelSupplier.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelSupplier.Location = new System.Drawing.Point(177, 13);
+            this.labelSupplier.Location = new System.Drawing.Point(361, 12);
             this.labelSupplier.Name = "labelSupplier";
             this.labelSupplier.Size = new System.Drawing.Size(72, 15);
             this.labelSupplier.TabIndex = 2;
             this.labelSupplier.Text = "Поставщик:";
             // 
-            // textBox1
+            // labelStock
             // 
-            this.textBox1.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.textBox1.Location = new System.Drawing.Point(49, 9);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(121, 22);
-            this.textBox1.TabIndex = 1;
+            this.labelStock.AutoSize = true;
+            this.labelStock.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelStock.Location = new System.Drawing.Point(176, 12);
+            this.labelStock.Name = "labelStock";
+            this.labelStock.Size = new System.Drawing.Size(54, 15);
+            this.labelStock.TabIndex = 3;
+            this.labelStock.Text = "Остаток:";
+            // 
+            // textBoxSearch
+            // 
+            this.textBoxSearch.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.textBoxSearch.Location = new System.Drawing.Point(48, 9);
+            this.textBoxSearch.Name = "textBoxSearch";
+            this.textBoxSearch.Size = new System.Drawing.Size(121, 22);
+            this.textBoxSearch.TabIndex = 1;
             // 
             // labelSearch
             // 
@@ -164,10 +194,21 @@
             // 
             this.fLPanelProducts.AutoScroll = true;
             this.fLPanelProducts.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.fLPanelProducts.Location = new System.Drawing.Point(0, 86);
+            this.fLPanelProducts.Location = new System.Drawing.Point(0, 84);
             this.fLPanelProducts.Name = "fLPanelProducts";
-            this.fLPanelProducts.Size = new System.Drawing.Size(800, 364);
+            this.fLPanelProducts.Size = new System.Drawing.Size(800, 366);
             this.fLPanelProducts.TabIndex = 3;
+            // 
+            // labelSearchNotFound
+            // 
+            this.labelSearchNotFound.AutoSize = true;
+            this.labelSearchNotFound.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelSearchNotFound.Location = new System.Drawing.Point(250, 231);
+            this.labelSearchNotFound.Name = "labelSearchNotFound";
+            this.labelSearchNotFound.Size = new System.Drawing.Size(322, 21);
+            this.labelSearchNotFound.TabIndex = 0;
+            this.labelSearchNotFound.Text = "По вашему запросу ничего не найдено";
+            this.labelSearchNotFound.Visible = false;
             // 
             // ProductsForm
             // 
@@ -175,6 +216,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.labelSearchNotFound);
             this.Controls.Add(this.fLPanelProducts);
             this.Controls.Add(this.panelTools);
             this.Controls.Add(this.panelTop);
@@ -182,10 +224,12 @@
             this.Name = "ProductsForm";
             this.Text = "Список товаров";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.ProductsForm_FormClosing);
+            this.Load += new System.EventHandler(this.ProductsForm_Load);
             this.panelTop.ResumeLayout(false);
             this.panelTools.ResumeLayout(false);
             this.panelTools.PerformLayout();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -198,10 +242,13 @@
         private System.Windows.Forms.Label labelFormName;
         private System.Windows.Forms.Button buttonLogout;
         private System.Windows.Forms.Label labelSupplier;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox textBoxSearch;
         private System.Windows.Forms.Label labelSearch;
         private System.Windows.Forms.ComboBox comboBoxStock;
         private System.Windows.Forms.Label labelStock;
-        private System.Windows.Forms.ComboBox comboBoxSupplier;
+        private System.Windows.Forms.ComboBox comboBoxSuppliers;
+        private System.Windows.Forms.Button buttonAddProduct;
+        private System.Windows.Forms.Button buttonOrders;
+        private System.Windows.Forms.Label labelSearchNotFound;
     }
 }
