@@ -72,13 +72,16 @@
             // 
             // buttonLogout
             // 
+            this.buttonLogout.BackColor = System.Drawing.Color.Chartreuse;
+            this.buttonLogout.FlatAppearance.BorderSize = 0;
+            this.buttonLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.buttonLogout.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.buttonLogout.Location = new System.Drawing.Point(129, 8);
             this.buttonLogout.Name = "buttonLogout";
             this.buttonLogout.Size = new System.Drawing.Size(78, 32);
             this.buttonLogout.TabIndex = 2;
             this.buttonLogout.Text = "Выход";
-            this.buttonLogout.UseVisualStyleBackColor = true;
+            this.buttonLogout.UseVisualStyleBackColor = false;
             this.buttonLogout.Click += new System.EventHandler(this.buttonLogout_Click);
             // 
             // labelFormName
@@ -111,24 +114,31 @@
             // 
             // buttonAddProduct
             // 
+            this.buttonAddProduct.BackColor = System.Drawing.Color.MediumSpringGreen;
+            this.buttonAddProduct.FlatAppearance.BorderSize = 0;
+            this.buttonAddProduct.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.buttonAddProduct.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.buttonAddProduct.Location = new System.Drawing.Point(576, 8);
             this.buttonAddProduct.Name = "buttonAddProduct";
             this.buttonAddProduct.Size = new System.Drawing.Size(105, 23);
             this.buttonAddProduct.TabIndex = 3;
             this.buttonAddProduct.Text = "Добавить товар";
-            this.buttonAddProduct.UseVisualStyleBackColor = true;
+            this.buttonAddProduct.UseVisualStyleBackColor = false;
             this.buttonAddProduct.Click += new System.EventHandler(this.buttonAddProduct_Click);
             // 
             // buttonOrders
             // 
+            this.buttonOrders.BackColor = System.Drawing.Color.MediumSpringGreen;
+            this.buttonOrders.FlatAppearance.BorderSize = 0;
+            this.buttonOrders.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.buttonOrders.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.buttonOrders.Location = new System.Drawing.Point(687, 8);
             this.buttonOrders.Name = "buttonOrders";
             this.buttonOrders.Size = new System.Drawing.Size(101, 23);
             this.buttonOrders.TabIndex = 5;
             this.buttonOrders.Text = "Заказы";
-            this.buttonOrders.UseVisualStyleBackColor = true;
+            this.buttonOrders.UseVisualStyleBackColor = false;
+            this.buttonOrders.Click += new System.EventHandler(this.buttonOrders_Click);
             // 
             // comboBoxStock
             // 
@@ -212,16 +222,18 @@
             // 
             // ProductsForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.labelSearchNotFound);
             this.Controls.Add(this.fLPanelProducts);
             this.Controls.Add(this.panelTools);
             this.Controls.Add(this.panelTop);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.MaximizeBox = false;
             this.Name = "ProductsForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Список товаров";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.ProductsForm_FormClosing);
             this.Load += new System.EventHandler(this.ProductsForm_Load);

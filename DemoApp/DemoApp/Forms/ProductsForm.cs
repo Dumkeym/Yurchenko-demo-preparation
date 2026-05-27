@@ -16,6 +16,7 @@ namespace DemoApp
     public partial class ProductsForm : Form
     {
         private bool isLogout = false;
+        public bool isSwitchToOrders = false;
         private AuthForm _authForm;
         static string connectionString = @"Data Source=DESKTOP-DJ6F641;Initial Catalog=DemoDB;Integrated Security=True;Encrypt=True;TrustServerCertificate=True";
 
@@ -165,6 +166,7 @@ namespace DemoApp
                 this.Close();
                 _authForm.Show();
             }
+            else isLogout = false;
         }
 
         private void ProductsForm_Load(object sender, EventArgs e)
@@ -184,7 +186,7 @@ namespace DemoApp
 
         private void ProductsForm_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (isLogout) return;
+            if (isLogout || isSwitchToOrders) return;
 
             DialogResult dResult = MessageBox.Show("Закрыть приложение?", "Подтверждение выхода.", MessageBoxButtons.YesNo);
             if (dResult == DialogResult.No) e.Cancel = true;
@@ -198,6 +200,15 @@ namespace DemoApp
         private void buttonAddProduct_Click(object sender, EventArgs e)
         {
             OpenEditForm(null);
+        }
+
+        private void buttonOrders_Click(object sender, EventArgs e)
+        {
+            isSwitchToOrders = true;
+            isLogout = false;
+            var ordersForm = new OrdersForm(_authForm, this);
+            ordersForm.Show();
+            this.Hide();
         }
     }
 }

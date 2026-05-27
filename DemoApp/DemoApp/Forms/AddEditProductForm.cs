@@ -23,6 +23,7 @@ namespace DemoApp.Forms
             _isEditMode = product != null;
 
             this.Text = _isEditMode ? "Редактирование товара" : "Добавление товара";
+            labelUserFIO.Text = AuthInfo.UserName;
             buttonDelete.Visible = _isEditMode;
 
             if (!Directory.Exists(_imagesFolder)) Directory.CreateDirectory(_imagesFolder);
